@@ -39,11 +39,11 @@ export function Register() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-950">
-      <div className="w-full max-w-sm p-8 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col gap-6">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="w-full max-w-sm p-6 sm:p-8 rounded-2xl bg-card border border-border flex flex-col gap-6">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-zinc-100">Amcod</h1>
-          <p className="text-sm text-zinc-400">Crie sua conta</p>
+          <h1 className="text-2xl font-bold text-foreground">Amcod</h1>
+          <p className="text-sm text-muted-foreground">Crie sua conta</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -56,7 +56,7 @@ export function Register() {
               placeholder="Seu nome"
             />
             {errors.name && (
-              <span className="text-xs text-red-400">
+              <span className="text-xs text-destructive">
                 {errors.name.message}
               </span>
             )}
@@ -71,7 +71,7 @@ export function Register() {
               placeholder="seu@email.com"
             />
             {errors.email && (
-              <span className="text-xs text-red-400">
+              <span className="text-xs text-destructive">
                 {errors.email.message}
               </span>
             )}
@@ -86,14 +86,14 @@ export function Register() {
               placeholder="••••••"
             />
             {errors.password && (
-              <span className="text-xs text-red-400">
+              <span className="text-xs text-destructive">
                 {errors.password.message}
               </span>
             )}
           </div>
 
           {errors.root && (
-            <span className="text-xs text-red-400 text-center">
+            <span className="text-xs text-destructive text-center">
               {errors.root.message}
             </span>
           )}
@@ -103,11 +103,11 @@ export function Register() {
           </Button>
         </form>
 
-        <p className="text-sm text-zinc-400 text-center">
+        <p className="text-sm text-muted-foreground text-center">
           Já tem conta?{' '}
           <Link
             to="/login"
-            className="text-violet-400 hover:text-violet-300 transition-colors"
+            className="text-primary hover:text-primary/80 transition-colors"
           >
             Fazer login
           </Link>

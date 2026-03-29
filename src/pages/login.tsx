@@ -1,11 +1,11 @@
-import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { useAuth } from '../hooks/use-auth'
-import { useNavigate, Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useAuth } from '../hooks/use-auth'
 
 const loginSchema = z.object({
   email: z.string().email('E-mail inválido'),
@@ -37,11 +37,13 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-950">
-      <div className="w-full max-w-sm p-8 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col gap-6">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="w-full max-w-sm p-6 sm:p-8 rounded-2xl bg-card border border-border flex flex-col gap-6">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-zinc-100">Amcod</h1>
-          <p className="text-sm text-zinc-400">Faça login para continuar</p>
+          <h1 className="text-2xl font-bold text-foreground">Amcod</h1>
+          <p className="text-sm text-muted-foreground">
+            Faça login para continuar
+          </p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -54,7 +56,9 @@ export function Login() {
               placeholder="seu@email.com"
             />
             {errors.email && (
-              <span className="text-xs text-red-400">{errors.email.message}</span>
+              <span className="text-xs text-destructive">
+                {errors.email.message}
+              </span>
             )}
           </div>
 
@@ -67,12 +71,16 @@ export function Login() {
               placeholder="••••••"
             />
             {errors.password && (
-              <span className="text-xs text-red-400">{errors.password.message}</span>
+              <span className="text-xs text-destructive">
+                {errors.password.message}
+              </span>
             )}
           </div>
 
           {errors.root && (
-            <span className="text-xs text-red-400 text-center">{errors.root.message}</span>
+            <span className="text-xs text-destructive text-center">
+              {errors.root.message}
+            </span>
           )}
 
           <Button type="submit" disabled={isSubmitting} className="w-full">
@@ -80,9 +88,12 @@ export function Login() {
           </Button>
         </form>
 
-        <p className="text-sm text-zinc-400 text-center">
+        <p className="text-sm text-muted-foreground text-center">
           Não tem conta?{' '}
-          <Link to="/register" className="text-violet-400 hover:text-violet-300 transition-colors">
+          <Link
+            to="/register"
+            className="text-primary hover:text-primary/80 transition-colors"
+          >
             Cadastre-se
           </Link>
         </p>

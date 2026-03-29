@@ -4,7 +4,9 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { z } from 'zod'
-import { Button } from '../../components/ui/button'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { Header } from '../../components/ui/header'
 import { api } from '../../lib/api'
 
@@ -69,10 +71,10 @@ export function NovaPartitura() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950">
+    <div className="min-h-screen bg-background">
       <Header />
 
-      <main className="max-w-xl mx-auto px-6 py-8">
+      <main className="max-w-xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="flex items-center gap-4 mb-8">
           <Button
             variant="ghost"
@@ -81,51 +83,46 @@ export function NovaPartitura() {
           >
             ← Voltar
           </Button>
-          <h2 className="text-xl font-bold text-zinc-100">Nova partitura</h2>
+          <h2 className="text-xl font-bold text-foreground">Nova partitura</h2>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="nome" className="text-sm text-zinc-300">
-              Nome
-            </label>
-            <input
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="nome">Nome</Label>
+            <Input
               {...register('nome')}
               id="nome"
               type="text"
               placeholder="Ex: Clair de Lune"
-              className="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
             />
             {errors.nome && (
-              <span className="text-xs text-red-400">
+              <span className="text-xs text-destructive">
                 {errors.nome.message}
               </span>
             )}
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="compositor" className="text-sm text-zinc-300">
-              Compositor <span className="text-zinc-500">(opcional)</span>
-            </label>
-            <input
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="compositor">
+              Compositor{' '}
+              <span className="text-muted-foreground">(opcional)</span>
+            </Label>
+            <Input
               {...register('compositor')}
               id="compositor"
               type="text"
               placeholder="Ex: Debussy"
-              className="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
             />
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="instrumento" className="text-sm text-zinc-300">
-              Instrumento
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="instrumento">Instrumento</Label>
             {!novoInstrumento ? (
               <div className="flex gap-2">
                 <select
                   {...register('instrumentoId')}
                   id="instrumento"
-                  className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 focus:outline-none focus:border-violet-500 transition-colors"
+                  className="flex-1 px-3 py-2 rounded-md bg-background border border-input text-foreground focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
                 >
                   <option value="">Selecione um instrumento</option>
                   {instrumentos?.map((i) => (
@@ -137,7 +134,7 @@ export function NovaPartitura() {
                 <Button
                   type="button"
                   variant="secondary"
-                  size="md"
+                  size="sm"
                   onClick={() => setNovoInstrumento(true)}
                 >
                   + Novo
@@ -145,17 +142,16 @@ export function NovaPartitura() {
               </div>
             ) : (
               <div className="flex gap-2">
-                <input
+                <Input
                   {...register('instrumentoNome')}
                   id="instrumento"
                   type="text"
                   placeholder="Nome do instrumento"
-                  className="flex-1 px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
                 />
                 <Button
                   type="button"
                   variant="secondary"
-                  size="md"
+                  size="sm"
                   onClick={() => setNovoInstrumento(false)}
                 >
                   Cancelar
@@ -163,37 +159,35 @@ export function NovaPartitura() {
               </div>
             )}
             {errors.instrumentoId && (
-              <span className="text-xs text-red-400">
+              <span className="text-xs text-destructive">
                 {errors.instrumentoId.message}
               </span>
             )}
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="file" className="text-sm text-zinc-300">
-              Arquivo PDF
-            </label>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="file">Arquivo PDF</Label>
             <input
               id="file"
               type="file"
               accept="application/pdf"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 file:mr-3 file:px-3 file:py-1 file:rounded-md file:border-0 file:bg-violet-600 file:text-white file:text-sm file:cursor-pointer focus:outline-none focus:border-violet-500 transition-colors"
+              className="px-3 py-2 rounded-md bg-background border border-input text-foreground file:mr-3 file:px-3 file:py-1 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground file:text-sm file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-ring transition-colors"
             />
             {!file && errors.root && (
-              <span className="text-xs text-red-400">
+              <span className="text-xs text-destructive">
                 Selecione um arquivo PDF
               </span>
             )}
           </div>
 
           {errors.root && (
-            <span className="text-xs text-red-400 text-center">
+            <span className="text-xs text-destructive text-center">
               {errors.root.message}
             </span>
           )}
 
-          <Button type="submit" disabled={isSubmitting} className="mt-2">
+          <Button type="submit" disabled={isSubmitting} className="mt-2 w-full">
             {isSubmitting ? 'Enviando...' : 'Criar partitura'}
           </Button>
         </form>
